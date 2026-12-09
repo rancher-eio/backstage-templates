@@ -167,6 +167,7 @@ spec:
           resourceName: ${{ ((parameters.org == 'rancher') and ('rancher--' + parameters.team) or parameters.team) | lower }}
           requestedBy: ${{ user.entity.metadata.name or (user.ref | replace("user:default/", "")) or "unknown" }}
           issueNumber: ${{ steps['create-issue'].output.issueNumber }}
+          resourceCount: ${{ [parameters.create or parameters.description or parameters.parentTeam, (parameters.members and parameters.members.length > 0) or (parameters.usernames and parameters.usernames.match(r/[A-Za-z0-9][A-Za-z0-9-]*/g))] | select | length }}
 
     - id: template-members
       name: Preparing TeamMembers manifest
@@ -184,6 +185,7 @@ spec:
           resourceName: ${{ ((parameters.org == 'rancher') and ('rancher--' + parameters.team) or parameters.team) | lower }}
           requestedBy: ${{ user.entity.metadata.name or (user.ref | replace("user:default/", "")) or "unknown" }}
           issueNumber: ${{ steps['create-issue'].output.issueNumber }}
+          resourceCount: ${{ [parameters.create or parameters.description or parameters.parentTeam, (parameters.members and parameters.members.length > 0) or (parameters.usernames and parameters.usernames.match(r/[A-Za-z0-9][A-Za-z0-9-]*/g))] | select | length }}
 
     - id: create-pr
       name: Submitting PR for review

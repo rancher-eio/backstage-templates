@@ -11,6 +11,9 @@ metadata:
     {%- if values.issueNumber %}
     github.eio.rancher.engineering/issue-number: "${{ values.issueNumber }}"
     {%- endif %}
+    {%- if values.resourceCount %}
+    github.eio.rancher.engineering/resource-count: "${{ values.resourceCount }}"
+    {%- endif %}
   {%- endif %}
 spec:
   deletionPolicy: Delete
