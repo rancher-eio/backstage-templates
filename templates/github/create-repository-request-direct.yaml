@@ -256,9 +256,13 @@ spec:
       action: github:issues:create
       input:
         repoUrl: github.com?repo=eio&owner=rancherlabs
-        title: 'Create Repository Request: ${{ parameters.org }}/${{ parameters.name }}'
+        title: >-
+          {%- set collabs -%}{%- for c in parameters.collaborators or [] -%}${{ c.username }} (${{ c.permission }}){%- if not loop.last %}, {% endif -%}{%- endfor -%}{%- endset -%}
+          {%- set teams -%}{%- for t in parameters.teams or [] -%}${{ t.slug }} (${{ t.permission }}){%- if not loop.last %}, {% endif -%}{%- endfor -%}{%- endset -%}
+          {%- set changes = [collabs and ('collaborators ' + collabs), teams and ('teams ' + teams), (parameters.protectedBranches | length) and ('branch protection ' + (parameters.protectedBranches | join(', '))), (parameters.rulesets | length) and ('rulesets ' + (parameters.rulesets | join(', ', 'name'))), (parameters.secrets | length) and ((parameters.secrets | length) + ' secret(s)'), (parameters.dockerhub | length) and ('Docker Hub ' + (parameters.dockerhub | join(', ', 'name')))] | select | join('; ') -%}
+          ${{ parameters.create and 'Create Repository Request: ' or 'Update ' }}${{ parameters.org }}/${{ parameters.name }}${{ (not parameters.create and changes) and (': ' + changes) or '' }}
         body: |
-          ## Create Repository Request
+          ## ${{ parameters.create and 'Create' or 'Update' }} Repository Request
 
           **Repository:** `${{ parameters.org }}/${{ parameters.name }}`
           **Organization:** ${{ parameters.org }}
@@ -364,9 +368,13 @@ spec:
         branchName: RepositoryRequest/${{ parameters.name }}
         update: true
         draft: true
-        title: ':robot: Create Repository: ${{ parameters.org }}/${{ parameters.name }}'
+        title: >-
+          {%- set collabs -%}{%- for c in parameters.collaborators or [] -%}${{ c.username }} (${{ c.permission }}){%- if not loop.last %}, {% endif -%}{%- endfor -%}{%- endset -%}
+          {%- set teams -%}{%- for t in parameters.teams or [] -%}${{ t.slug }} (${{ t.permission }}){%- if not loop.last %}, {% endif -%}{%- endfor -%}{%- endset -%}
+          {%- set changes = [collabs and ('collaborators ' + collabs), teams and ('teams ' + teams), (parameters.protectedBranches | length) and ('branch protection ' + (parameters.protectedBranches | join(', '))), (parameters.rulesets | length) and ('rulesets ' + (parameters.rulesets | join(', ', 'name'))), (parameters.secrets | length) and ((parameters.secrets | length) + ' secret(s)'), (parameters.dockerhub | length) and ('Docker Hub ' + (parameters.dockerhub | join(', ', 'name')))] | select | join('; ') -%}
+          :robot: ${{ parameters.create and 'Create Repository Request: ' or 'Update ' }}${{ parameters.org }}/${{ parameters.name }}${{ (not parameters.create and changes) and (': ' + changes) or '' }}
         description: |
-          ## Create Repository Request
+          ## ${{ parameters.create and 'Create' or 'Update' }} Repository Request
 
           **Tracking issue:** rancherlabs/eio#${{ steps['create-issue'].output.issueNumber }}
 
