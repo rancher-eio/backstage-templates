@@ -4,18 +4,30 @@ The GitHub Repository form opens a pull request in your org's `org` repository. 
 
 ## The flow
 
-```mermaid
-flowchart LR
-    form["Backstage form"] --> issue["Tracking issue<br/>rancherlabs/eio"]
-    form --> pr["Pull request in &lt;org&gt;/org<br/>with a RepositoryRequest"]
-    form -. "only if secrets<br/>were requested" .-> vault["Vault role pull requests<br/>internal-production, kitchen"]
-    pr --> merge{"EIO reviews<br/>and merges"}
-    merge --> flux["Flux applies it<br/>to the cluster"]
-    flux --> kro["kro expands it<br/>using the RGD"]
-    kro --> xp["Crossplane calls<br/>the GitHub API"]
-    xp --> done(["Repository ready"])
-    done --> bot["Notifier comments"]
-    bot --> issue
+```text
+Backstage form
+  │
+  ├──► tracking issue in rancherlabs/eio ◄───────────────────┐
+  │                                                          │
+  ├──► pull request in <org>/org, with a RepositoryRequest   │
+  │      │                                                   │
+  │      ▼                                                   │
+  │    EIO reviews and merges                                │
+  │      │                                                   │
+  │      ▼                                                   │
+  │    Flux applies it to the cluster                        │
+  │      │                                                   │
+  │      ▼                                                   │
+  │    kro expands it using the RGD                          │
+  │      │                                                   │
+  │      ▼                                                   │
+  │    Crossplane calls the GitHub API                       │
+  │      │                                                   │
+  │      ▼                                                   │
+  │    repository ready ──► notifier comments ───────────────┘
+  │
+  └──► only if secrets were requested:
+       Vault role pull requests in internal-production and kitchen
 ```
 
 EIO merging the pull requests is the only manual step: the one in `<org>/org`, plus the two Vault role pull requests if secrets were requested. Changing an existing collaborator's permission needs [one more step](how-it-works.md#removing-access-and-changing-a-collaborators-permission).
