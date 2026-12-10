@@ -7,6 +7,7 @@ nav:
   - Vault secrets: vault-secrets.md
   - pgAdmin: pgadmin.md
   - How self-service works: how-it-works.md
+  - Self-service repositories: self-service-repositories.md
 
 plugins:
   - techdocs-core
