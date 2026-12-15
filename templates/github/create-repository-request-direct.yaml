@@ -81,7 +81,7 @@ spec:
               slug:
                 title: Team
                 type: string
-                pattern: '^[a-z0-9][a-z0-9-]*$'
+                pattern: '^(ent:)?[a-z0-9][a-z0-9-]*$'
                 ui:field: GithubLookup
                 ui:options:
                   resource: teams
@@ -242,10 +242,13 @@ spec:
           ui:widget: checkboxes
 
     - title: Additional Information
+      required: [justification]
       properties:
         justification:
-          title: Why do you need this repo?
+          title: Use case
+          description: What is this repo for, and who uses it? This is used to triage the repo if it ever looks unused.
           type: string
+          minLength: 20
           ui:widget: textarea
           ui:options:
             rows: 3
