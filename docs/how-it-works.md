@@ -56,7 +56,7 @@ Work down the chain. Names follow the request: `<org>--<repo>`, with teams and c
 2. **Flux.** `flux get kustomizations -n github-org--<org>` should show `<org>--org` ready, at the merged commit.
 3. **kro.** `kubectl get repositoryrequest <org>--<repo>` should show `ACTIVE`.
 4. **Crossplane.** `kubectl get managed | grep <org>--<repo>` shows each resource. Look for `SYNCED False` and `kubectl describe` it.
-5. **Notifier.** `kubectl -n k8s-event-exporter logs deploy/eio-k8s-github-notifier` if everything is ready but no comment came.
+5. **Notifier.** `kubectl -n github-notifier logs deploy/eio-k8s-github-notifier` if everything is ready but no comment came.
 
 ## How the notifier knows
 
